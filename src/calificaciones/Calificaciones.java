@@ -32,19 +32,11 @@ public class Calificaciones {
         }
         double mayor = 0, menor=10; //aca declare suma igual a cero le asigne ese valor para que vaya sumando las demas calificaciones
         int aprueba=0;
-        for (int i = 0; i < 10; i++) {
-        
-           if(nota[i]<menor) {
-                menor=nota[i];
-            }
-           if (nota[i]>=6){ //si la calificacion de x es mayor o igual a 6 es aprobatoria
-              aprueba += 1; //entonces aprueba suma si es mayor o igual a 6 significa que asi va contando 
-               
-           }
-        }
         double promedio;
         promedio = calcularPromedio(nota);
         mayor = buscarMayor(nota);
+        menor= buscarMenor(nota);
+        aprueba= calAprob(nota);
         System.out.println("El promedio es igual a:" + promedio);
         System.out.println("La calificacion mayor es " + mayor);
         System.out.println("La calificacion menor es " + menor);
@@ -69,4 +61,23 @@ public class Calificaciones {
         }
         return mayor;
     }
+    public static double buscarMenor (double [] nota){
+        double menor=10;
+        for (int i=0; i<10; i++){
+            if (nota[i]<menor){
+                menor=nota[i];
+            }
+        }
+        return menor;
+    }
+    public static int calAprob (double [] nota){
+        int aprobatoria=0;
+        for (int i=0; i<10; i++){
+            if(nota[i]>=6){
+            aprobatoria+=1;
+            }
+        }
+        return aprobatoria;
+    }
+    
 }
