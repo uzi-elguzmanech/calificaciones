@@ -25,15 +25,15 @@ public class Calificaciones {
             System.out.println("DIGITA LA CALIFICACION NUMERO " + num + ""); // aqui le doy la oracion que se va a repetir hasta hacer 10 casillas con el bucle
             nota[i] = entrada.nextDouble(); // con esto voy guardando cada numero de arreglo al Scanner
             
-            while(nota[i]<0|| nota[i]>10){
-                System.out.println("Caracter invalido, volver a escribir del 0-10");
-                nota[i]=entrada.nextDouble();
+            while(nota[i]<0|| nota[i]>10){ //mientras que la calificacion de x vuelta sea menor o mayor a 10
+                System.out.println("Caracter invalido, volver a escribir numero del 0-10"); //le va a pedir un numero del 0 al 10
+                nota[i]=entrada.nextDouble(); //si lo da correcto lo guarda 
             }
         }
-        double suma = 0, mayor = 0, menor=10; //aca declare suma igual a cero le asigne ese valor para que vaya sumando las demas calificaciones
+        double mayor = 0, menor=10; //aca declare suma igual a cero le asigne ese valor para que vaya sumando las demas calificaciones
         int aprueba=0;
         for (int i = 0; i < 10; i++) {
-            suma += nota[i]; //suma= suma+ calificacion x vuelta
+        
             if (nota[i] > mayor) {   //si la calificacion de x vuelta es mayor a 0, entonces...
                 mayor = nota[i]; // mayor es calificacion de x vuelta
 
@@ -47,13 +47,21 @@ public class Calificaciones {
            }
         }
         double promedio;
-        promedio = (suma / 10);
+        promedio = calcularPromedio(nota);
         System.out.println("El promedio es igual a:" + promedio);
         System.out.println("La calificacion mayor es " + mayor);
         System.out.println("La calificacion menor es " + menor);
         System.out.println("Las calificaciones aprobatorias son: " + aprueba);
 
 
+    }
+    public static double calcularPromedio(double[] nota){
+        double suma=0;
+        for (int i=0; i<10; i++){
+        suma+=nota[i];
+        
+    }
+     return suma/10;
     }
 
 }
