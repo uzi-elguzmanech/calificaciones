@@ -34,10 +34,6 @@ public class Calificaciones {
         int aprueba=0;
         for (int i = 0; i < 10; i++) {
         
-            if (nota[i] > mayor) {   //si la calificacion de x vuelta es mayor a 0, entonces...
-                mayor = nota[i]; // mayor es calificacion de x vuelta
-
-            }
            if(nota[i]<menor) {
                 menor=nota[i];
             }
@@ -48,6 +44,7 @@ public class Calificaciones {
         }
         double promedio;
         promedio = calcularPromedio(nota);
+        mayor = buscarMayor(nota);
         System.out.println("El promedio es igual a:" + promedio);
         System.out.println("La calificacion mayor es " + mayor);
         System.out.println("La calificacion menor es " + menor);
@@ -63,5 +60,13 @@ public class Calificaciones {
     }
      return suma/10;
     }
-
+    public static double buscarMayor (double [] nota){
+        double mayor=0;
+        for (int i=0; i<10; i++){
+            if (nota[i]>mayor) {
+                mayor = nota[i];
+            }
+        }
+        return mayor;
+    }
 }
